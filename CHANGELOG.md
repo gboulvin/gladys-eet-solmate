@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - EET SolMate device (cloud): battery level, solar production and power injected into the home.
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, the weather example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-eet-solmate/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-eet-solmate/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-eet-solmate/releases/tag/v1.1.0
