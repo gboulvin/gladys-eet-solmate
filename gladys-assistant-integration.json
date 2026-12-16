@@ -3,79 +3,108 @@
   "type": "device",
   "name": "EET SolMate",
   "description": {
-    "en": "Batterie pour kit solaire de balcon",
-    "fr": "Intégration EET SolMate pour Gladys Assistant.",
-    "de": "EET SolMate-Integration für Gladys Assistant.",
-    "es": "Integración de EET SolMate para Gladys Assistant."
+    "en": "Balcony solar battery: charge, solar and injected power in Gladys",
+    "fr": "Batterie solaire de balcon : charge, production et injection dans Gladys",
+    "de": "Balkonkraftwerk-Speicher: Ladung, Solar- und Einspeiseleistung in Gladys",
+    "es": "Batería solar de balcón: carga, producción e inyección en Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-eet-solmate:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-eet-solmate/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the serial number and user password of your EET SolMate: the integration reads it through the EET cloud.",
+        "fr": "Saisissez le numéro de série et le mot de passe utilisateur de votre EET SolMate : l'intégration le lit via le cloud EET.",
+        "de": "Geben Sie Seriennummer und Benutzerpasswort Ihres EET SolMate ein: Die Integration liest ihn über die EET-Cloud.",
+        "es": "Introduzca el número de serie y la contraseña de usuario de su EET SolMate: la integración lo lee a través de la nube de EET."
+      }
     },
     {
-      "key": "latitude",
+      "key": "serial_num",
+      "type": "string",
+      "label": {
+        "en": "Serial number",
+        "fr": "Numéro de série",
+        "de": "Seriennummer",
+        "es": "Número de serie"
+      },
+      "description": {
+        "en": "Serial number printed on your SolMate.",
+        "fr": "Numéro de série imprimé sur votre SolMate.",
+        "de": "Auf Ihrem SolMate aufgedruckte Seriennummer.",
+        "es": "Número de serie impreso en su SolMate."
+      },
+      "placeholder": {
+        "en": "e.g. S-XXXX-XXXX",
+        "fr": "ex. S-XXXX-XXXX",
+        "de": "z. B. S-XXXX-XXXX",
+        "es": "p. ej. S-XXXX-XXXX"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "User password",
+        "fr": "Mot de passe utilisateur",
+        "de": "Benutzerpasswort",
+        "es": "Contraseña de usuario"
+      },
+      "description": {
+        "en": "The password you use in the SolMate app.",
+        "fr": "Le mot de passe utilisé dans l'application SolMate.",
+        "de": "Das Passwort, das Sie in der SolMate-App verwenden.",
+        "es": "La contraseña que usa en la app de SolMate."
+      },
+      "required": true
+    },
+    {
+      "key": "low_battery_threshold",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwache Batterie (%)",
+        "es": "Umbral de batería baja (%)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "The “Battery low” trigger fires when the level falls to this value.",
+        "fr": "Le déclencheur « Batterie faible » part quand le niveau descend à cette valeur.",
+        "de": "Der Auslöser „Batterie schwach“ feuert, wenn der Ladestand diesen Wert erreicht.",
+        "es": "El disparador «Batería baja» se activa cuando el nivel baja a este valor."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 20,
+      "min": 0,
+      "max": 100
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the SolMate is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du SolMate, en secondes (une minute minimum).",
+        "de": "Wie oft der SolMate gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del SolMate, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +114,317 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "battery_low",
+      "label": {
+        "en": "Battery low",
+        "fr": "Batterie faible",
+        "de": "Batterie schwach",
+        "es": "Batería baja"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The SolMate battery fell to the low threshold.",
+        "fr": "La batterie du SolMate est descendue au seuil bas.",
+        "de": "Die SolMate-Batterie hat die untere Schwelle erreicht.",
+        "es": "La batería del SolMate bajó al umbral mínimo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "SolMate",
+            "fr": "SolMate",
+            "de": "SolMate",
+            "es": "SolMate"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Ladestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "solmate_offline",
+      "label": {
+        "en": "SolMate offline",
+        "fr": "SolMate hors ligne",
+        "de": "SolMate offline",
+        "es": "SolMate sin conexión"
+      },
+      "description": {
+        "en": "The SolMate lost its connection to the cloud.",
+        "fr": "Le SolMate a perdu sa connexion au cloud.",
+        "de": "Der SolMate hat die Verbindung zur Cloud verloren.",
+        "es": "El SolMate perdió la conexión con la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "SolMate",
+            "fr": "SolMate",
+            "de": "SolMate",
+            "es": "SolMate"
+          }
+        }
+      ]
+    },
+    {
+      "key": "solmate_online",
+      "label": {
+        "en": "SolMate back online",
+        "fr": "SolMate de nouveau en ligne",
+        "de": "SolMate wieder online",
+        "es": "SolMate de nuevo en línea"
+      },
+      "description": {
+        "en": "The SolMate is connected to the cloud again.",
+        "fr": "Le SolMate est de nouveau connecté au cloud.",
+        "de": "Der SolMate ist wieder mit der Cloud verbunden.",
+        "es": "El SolMate vuelve a estar conectado a la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "SolMate",
+            "fr": "SolMate",
+            "de": "SolMate",
+            "es": "SolMate"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh",
+      "label": {
+        "en": "Refresh the SolMate",
+        "fr": "Actualiser le SolMate",
+        "de": "SolMate aktualisieren",
+        "es": "Actualizar el SolMate"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the SolMate now and update its values.",
+        "fr": "Lit le SolMate maintenant et met à jour ses valeurs.",
+        "de": "Liest den SolMate jetzt und aktualisiert seine Werte.",
+        "es": "Lee el SolMate ahora y actualiza sus valores."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Ladestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "online",
+          "type": "boolean",
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "En línea"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_max_injection",
+      "label": {
+        "en": "Set the maximum injection",
+        "fr": "Régler l'injection maximale",
+        "de": "Maximale Einspeisung einstellen",
+        "es": "Ajustar la inyección máxima"
+      },
+      "description": {
+        "en": "Limit the power the SolMate injects into the home (0 to 800 W).",
+        "fr": "Limite la puissance injectée par le SolMate dans la maison (0 à 800 W).",
+        "de": "Begrenzt die vom SolMate ins Haus eingespeiste Leistung (0 bis 800 W).",
+        "es": "Limita la potencia que el SolMate inyecta en la casa (0 a 800 W)."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "power",
+          "type": "number",
+          "label": {
+            "en": "Power (W)",
+            "fr": "Puissance (W)",
+            "de": "Leistung (W)",
+            "es": "Potencia (W)"
+          },
+          "required": true,
+          "min": 0,
+          "max": 800,
+          "default": 800
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "power",
+          "type": "number",
+          "label": {
+            "en": "Power (W)",
+            "fr": "Puissance (W)",
+            "de": "Leistung (W)",
+            "es": "Potencia (W)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_min_battery",
+      "label": {
+        "en": "Set the minimum battery level",
+        "fr": "Régler le niveau minimal de batterie",
+        "de": "Minimalen Ladestand einstellen",
+        "es": "Ajustar el nivel mínimo de batería"
+      },
+      "description": {
+        "en": "Set the level under which the SolMate stops injecting.",
+        "fr": "Fixe le niveau sous lequel le SolMate cesse d'injecter.",
+        "de": "Legt den Ladestand fest, unter dem der SolMate nicht mehr einspeist.",
+        "es": "Fija el nivel por debajo del cual el SolMate deja de inyectar."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "percentage",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Ladestand (%)",
+            "es": "Nivel (%)"
+          },
+          "required": true,
+          "min": 0,
+          "max": 100,
+          "default": 10
+        }
+      ],
+      "outputs": [
+        {
+          "key": "percentage",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Ladestand (%)",
+            "es": "Nivel (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "boost_injection",
+      "label": {
+        "en": "Boost the injection",
+        "fr": "Booster l'injection",
+        "de": "Einspeisung boosten",
+        "es": "Reforzar la inyección"
+      },
+      "description": {
+        "en": "Inject at a given power for some minutes (0 minutes stops the boost).",
+        "fr": "Injecte à une puissance donnée pendant quelques minutes (0 minute arrête le boost).",
+        "de": "Speist einige Minuten mit einer Leistung ein (0 Minuten beendet den Boost).",
+        "es": "Inyecta a una potencia dada durante unos minutos (0 minutos detiene el refuerzo)."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "duration",
+          "type": "number",
+          "label": {
+            "en": "Duration (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (min)",
+            "es": "Duración (min)"
+          },
+          "required": true,
+          "min": 0,
+          "max": 1440,
+          "default": 30
+        },
+        {
+          "key": "power",
+          "type": "number",
+          "label": {
+            "en": "Power (W)",
+            "fr": "Puissance (W)",
+            "de": "Leistung (W)",
+            "es": "Potencia (W)"
+          },
+          "required": true,
+          "min": 0,
+          "max": 800,
+          "default": 800
+        }
+      ],
+      "outputs": [
+        {
+          "key": "active",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Boost active",
+            "fr": "Boost actif",
+            "de": "Boost aktiv",
+            "es": "Refuerzo activo"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "solmate_status",
+      "label": {
+        "en": "SolMate status",
+        "fr": "État du SolMate",
+        "de": "SolMate-Status",
+        "es": "Estado del SolMate"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Battery, solar and injected power, cloud status and settings.",
+        "fr": "Batterie, production et injection, état du cloud et réglages.",
+        "de": "Batterie, Solar- und Einspeiseleistung, Cloud-Status und Einstellungen.",
+        "es": "Batería, producción e inyección, estado de la nube y ajustes."
+      },
+      "icon": "battery",
+      "action_timeout_seconds": 60
     }
   ]
 }

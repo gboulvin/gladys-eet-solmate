@@ -1,6 +1,6 @@
 # EET SolMate
 
-Batterie pour kit solaire de balcon
+Balcony solar battery: charge level, solar production and injected power, through the EET cloud.
 
 ## Installation
 
@@ -10,11 +10,19 @@ Batterie pour kit solaire de balcon
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in the **serial number** of your SolMate and your **user password** (the one of the SolMate app). Press **Test the connection**, then save. The integration reads your SolMate through the EET cloud (internet access required, no local connection). Optional: the low battery threshold (default 20 %) and the refresh interval (default 5 minutes).
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open the **Discovery** tab and add the **EET SolMate** device. It publishes the battery level (%), the solar production (W) and the power injected into the home (W), with history.
+
+## Scenes and dashboards
+
+**Triggers**: _Battery low_ (the level falls to the configured threshold, variable `battery`), _SolMate offline_ and _SolMate back online_.
+
+**Actions**: _Refresh the SolMate_, _Set the maximum injection_ (0 to 800 W), _Set the minimum battery level_ (0 to 100 %), _Boost the injection_ (power and duration in minutes, 0 stops it).
+
+**Widget**: _SolMate status_ shows battery, solar production, injected power, cloud status, the settings, and a refresh button.
 
 ## Help
 
