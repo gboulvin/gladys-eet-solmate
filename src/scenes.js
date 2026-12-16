@@ -1,41 +1,51 @@
 // -----------------------------------------------------------------------------
-// Scene actions (SDK v0.14+, Gladys 5.1+).
-//
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
-// `gladys.onSceneAction(key, ...)`.
-//
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
-//
-// The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+// Scene actions (manifest `scene_actions`), keyed by the same `key`.
+// `fields` arrive RESOLVED; resolve an object of the declared scalar `outputs`.
+// Throwing fails THIS action only (the scene continues): the cloud's refusal
+// reaches the scene log. Never fire a scene event from here (loop risk).
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
+import { getClient, refreshStatus } from './devices/solmate.js';
 
 const logger = createLogger({ name: 'scenes' });
 
+const MAX_POWER_W = 800;
+
+function integer(value, min, max, name) {
+  const number = Number(value);
+  if (!Number.isInteger(number) || number < min || number > max) {
+    throw new Error(`${name} must be an integer between ${min} and ${max}`);
+  }
+  return number;
+}
+
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  async refresh(gladys, { config }) {
+    logger.info('Scene action refresh');
+    const status = await refreshStatus(gladys, config);
+    return { battery: status.battery ?? 0, online: status.online };
+  },
+
+  async set_max_injection(gladys, { fields, config }) {
+    const watts = integer(fields.power, 0, MAX_POWER_W, 'power');
+    logger.info(`Scene action set_max_injection <- ${watts} W`);
+    await getClient(config).setMaxInjection(watts);
+    return { power: watts };
+  },
+
+  async set_min_battery(gladys, { fields, config }) {
+    const percent = integer(fields.percentage, 0, 100, 'percentage');
+    logger.info(`Scene action set_min_battery <- ${percent} %`);
+    await getClient(config).setMinBattery(percent);
+    return { percentage: percent };
+  },
+
+  async boost_injection(gladys, { fields, config }) {
+    const minutes = integer(fields.duration, 0, 1440, 'duration');
+    const watts = integer(fields.power, 0, MAX_POWER_W, 'power');
+    logger.info(`Scene action boost_injection <- ${watts} W for ${minutes} min`);
+    await getClient(config).setBoost(minutes * 60, watts);
+    return { active: minutes > 0 };
   },
 };

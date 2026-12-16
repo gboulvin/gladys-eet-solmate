@@ -12,6 +12,14 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the EET SolMate integration, created from the Gladys JavaScript template.
+- EET SolMate device (cloud): battery level, solar production and power injected into the home.
+- Scene triggers: battery low, SolMate offline, SolMate back online.
+- Scene actions: refresh, set the maximum injection, set the minimum battery level, boost the injection.
+- Dashboard widget "SolMate status" and a "Test the connection" button in the configuration.
+- Manifest descriptions, texts and documentation in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template demo devices, the weather example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-eet-solmate/commits/main
