@@ -1,6 +1,6 @@
 {
   "name": "gladys-eet-solmate",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "EET SolMate (balcony solar battery) integration for Gladys Assistant.",
   "type": "module",
